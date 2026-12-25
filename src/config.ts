@@ -66,9 +66,11 @@ export type { ResolvedUmamiOptions, UmamiConfig } from "./types/umamiConfig";
  * rss.xml.ts（RSS 订阅源信息）等引用。
  */
 export const siteConfig: SiteConfig = {
-	// 站点标题，显示在浏览器标签页、导航栏和 RSS 中
-	title: "Xieluyang",
-	subtitle: "Demo Site",
+	// 站点标题，显示在浏览器标签页、导航栏和 RSS 中。
+	// 首页浏览器标题会拼成 `${title} - ${subtitle}`；两者相同时只显示标题本身，
+	// 这样标签页和 meta description 都是「Xieluyang 的小屋」，不会变成「Xieluyang - 的小屋」。
+	title: "Xieluyang 的小屋",
+	subtitle: "Xieluyang 的小屋",
 	lang: "en", // 语言代码，例如 'en'、'zh_CN'、'ja' 等
 	themeColor: {
 		hue: 250, // 主题色的默认色相，取值 0 到 360。例如：红色 0、蓝绿色 200、青色 250、粉色 345

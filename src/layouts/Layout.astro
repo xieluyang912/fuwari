@@ -75,7 +75,14 @@ let pageTitle: string;
 if (title) {
 	pageTitle = `${title} - ${siteConfig.title}`;
 } else {
-	pageTitle = `${siteConfig.title} - ${siteConfig.subtitle}`;
+	// 首页没有单独的页面标题时，默认拼成「站点标题 - 副标题」。
+	// 副标题为空、或与站点标题相同时，只保留站点标题，避免出现
+	// 「Xieluyang 的小屋 - 」或「Xieluyang 的小屋 - Xieluyang 的小屋」。
+	const subtitle = siteConfig.subtitle.trim();
+	pageTitle =
+		subtitle.length > 0 && subtitle !== siteConfig.title
+			? `${siteConfig.title} - ${subtitle}`
+			: siteConfig.title;
 }
 
 const favicons: Favicon[] =
